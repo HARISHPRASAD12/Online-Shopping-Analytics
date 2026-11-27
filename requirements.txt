@@ -1,0 +1,10 @@
+streamlit>=1.57
+pandas>=2.0
+numpy
+plotly>=5.18
+openpyxl
+xlrd
+scikit-learn
+statsmodels
+reportlab
+
