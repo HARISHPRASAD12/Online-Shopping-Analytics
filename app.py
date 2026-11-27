@@ -39,47 +39,312 @@ st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+        --ink: #172033;
+        --muted: #64748B;
+        --indigo: #6366F1;
+        --violet: #8B5CF6;
+        --teal: #14B8A6;
+        --amber: #F59E0B;
+        --pink: #EC4899;
+        --panel: rgba(255, 255, 255, 0.88);
+        --panel-border: rgba(226, 232, 240, 0.9);
+    }
     html, body, [class*="css"] { font-family: Inter, sans-serif; }
-    .stApp { background: #F5F7FB; color: #172033; }
-    .block-container { max-width: 1450px; padding-top: 1.8rem; padding-bottom: 3rem; }
-    [data-testid="stSidebar"] { background: #FFFFFF; border-right: 1px solid #E8ECF3; }
+    .stApp {
+        background:
+            radial-gradient(circle at 86% 6%, rgba(99, 102, 241, .14), transparent 24rem),
+            radial-gradient(circle at 12% 34%, rgba(20, 184, 166, .11), transparent 22rem),
+            radial-gradient(circle at 72% 82%, rgba(139, 92, 246, .09), transparent 26rem),
+            radial-gradient(rgba(99, 102, 241, .055) 1px, transparent 1px),
+            linear-gradient(135deg, #F6F8FD 0%, #F1F5FC 55%, #F4FAF9 100%);
+        background-size: 140% 140%, 140% 140%, 140% 140%, 24px 24px, 100% 100%;
+        animation: auroraShift 18s ease-in-out infinite alternate;
+        color: var(--ink);
+    }
+    .block-container { max-width: 1450px; padding-top: 1.35rem; padding-bottom: 3rem; }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(246,248,254,.96) 100%);
+        backdrop-filter: blur(14px);
+        border-right: 1px solid #E4E9F4;
+        box-shadow: 10px 0 34px rgba(42, 58, 91, .035);
+    }
     [data-testid="stSidebar"] * { color: #263247; }
-    h1, h2, h3 { color: #172033 !important; font-weight: 750 !important; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] {
+        background: linear-gradient(180deg, #F4F7FD 0%, #EEF2FB 100%);
+        border: 1px solid #E5EBF7;
+        border-radius: 14px;
+        padding: 8px;
+        box-shadow: inset 0 1px 2px rgba(30, 41, 59, .03);
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        border-radius: 10px;
+        padding: 5px 8px;
+        transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+        background: rgba(238, 242, 255, .95);
+        transform: translateX(3px);
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+        background: linear-gradient(100deg, #EEF2FF 0%, #FFFFFF 100%);
+        box-shadow: inset 3.5px 0 #6366F1, 0 5px 14px rgba(79, 70, 229, .10);
+        font-weight: 600;
+    }
+    [data-testid="stFileUploaderDropzone"] {
+        border-radius: 14px;
+        border: 1.5px dashed #CBD5E1;
+        background: rgba(248, 250, 255, .8);
+        transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+    }
+    [data-testid="stFileUploaderDropzone"]:hover {
+        border-color: #6366F1;
+        box-shadow: 0 8px 22px rgba(99, 102, 241, .10);
+        transform: translateY(-1px);
+    }
+    h1, h2, h3 { color: var(--ink) !important; font-weight: 750 !important; }
+    [data-testid="stHeader"] { background: transparent; }
+    [data-testid="stMain"] h2, [data-testid="stMain"] h3 {
+        position: relative;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+    }
+    [data-testid="stMain"] h2::after, [data-testid="stMain"] h3::after {
+        content: ""; position: absolute; left: 0; bottom: 0;
+        width: 48px; height: 3px; border-radius: 99px;
+        background: linear-gradient(90deg, #6366F1, #8B5CF6, #14B8A6);
+        box-shadow: 0 2px 10px rgba(99, 102, 241, .28);
+    }
     .hero {
-        background: linear-gradient(115deg, #FFFFFF, #EEF2FF);
-        padding: 28px 32px; border: 1px solid #E4E9F5; border-radius: 20px;
-        margin-bottom: 24px; box-shadow: 0 8px 30px rgba(30, 50, 90, .04);
-        animation: fadeIn .7s ease-in-out;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        backdrop-filter: blur(16px);
+        background:
+            radial-gradient(circle at 90% 18%, rgba(139, 92, 246, .22), transparent 14rem),
+            radial-gradient(circle at 18% 92%, rgba(20, 184, 166, .16), transparent 14rem),
+            linear-gradient(118deg, rgba(255,255,255,.94) 0%, rgba(242,244,255,.92) 55%, rgba(235,253,250,.92) 100%);
+        padding: 26px 32px;
+        border: 1px solid rgba(208, 217, 248, .85);
+        border-radius: 24px;
+        margin-bottom: 22px;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .95),
+            0 18px 44px rgba(64, 78, 140, .095);
+        animation: heroReveal .65s cubic-bezier(.22,1,.36,1);
+        transition: transform .28s ease, box-shadow .28s ease;
     }
-    .hero h1 { margin: 0; font-size: 30px; color: #172033; }
-    .hero p { margin: 8px 0 0; color: #64748B; font-size: 14px; }
+    .hero:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, .95),
+            0 22px 52px rgba(79, 70, 229, .13);
+    }
+    .hero::before {
+        content: ""; position: absolute; z-index: -1;
+        top: -80%; left: -45%; width: 32%; height: 260%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.72), transparent);
+        transform: rotate(22deg);
+        animation: heroShimmer 7.5s ease-in-out 1s infinite;
+        pointer-events: none;
+    }
+    .hero::after {
+        content: "";
+        position: absolute; width: 230px; height: 230px;
+        right: -85px; bottom: -145px; border-radius: 50%;
+        border: 24px solid rgba(99, 102, 241, .07);
+        animation: orbFloat 7s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .hero-orb {
+        position: absolute; z-index: -1;
+        right: 110px; top: -70px; width: 140px; height: 140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(20, 184, 166, .16) 0%, transparent 70%);
+        animation: orbFloat 9s ease-in-out 1.5s infinite reverse;
+        pointer-events: none;
+    }
+    .hero h1 {
+        margin: 0; font-size: 31px; letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #172033 18%, #4F46E5 62%, #0D9488 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 7px 0 0; color: var(--muted); font-size: 14.5px; }
+    .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .live-badge {
+        position: relative; z-index: 1;
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 14px; border: 1px solid #D5D9FC; border-radius: 999px;
+        background: rgba(255,255,255,.88); color: #4338CA;
+        font-size: 12px; font-weight: 700;
+        box-shadow: 0 6px 16px rgba(99, 102, 241, .10);
+        white-space: nowrap;
+    }
+    .live-badge::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: #22C55E; box-shadow: 0 0 0 rgba(34,197,94,.55);
+        animation: pulseDot 1.8s infinite;
+    }
+    .hero-pills {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px;
+    }
+    .hero-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 11px; border-radius: 999px;
+        background: rgba(255, 255, 255, .74);
+        border: 1px solid rgba(215, 223, 244, .9);
+        color: #334155; font-size: 12px; font-weight: 600;
+        backdrop-filter: blur(8px);
+        transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .hero-pill:hover {
+        transform: translateY(-1px);
+        border-color: #A5B4FC;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, .10);
+    }
     [data-testid="stMetric"] {
-        background: #FFF; border: 1px solid #E8ECF3; border-radius: 16px;
-        padding: 17px 19px; box-shadow: 0 5px 20px rgba(25, 45, 80, .04);
-        transition: transform .2s ease, box-shadow .2s ease;
-        animation: fadeIn .6s ease-in-out;
+        position: relative; overflow: hidden;
+        backdrop-filter: blur(12px);
+        background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(249,250,255,.90) 100%);
+        border: 1px solid var(--panel-border); border-radius: 18px;
+        padding: 17px 19px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 26px rgba(25, 45, 80, .05);
+        transition: transform .24s cubic-bezier(.22,1,.36,1), box-shadow .24s ease, border-color .24s ease;
+        animation: cardReveal .55s cubic-bezier(.22,1,.36,1) both;
     }
+    [data-testid="stMetric"]::before {
+        content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3.5px;
+        background: linear-gradient(90deg, #6366F1, #818CF8);
+        opacity: .95;
+    }
+    [data-testid="stMetric"]:nth-child(2)::before { background: linear-gradient(90deg, #8B5CF6, #C084FC); }
+    [data-testid="stMetric"]:nth-child(3)::before { background: linear-gradient(90deg, #14B8A6, #2DD4BF); }
+    [data-testid="stMetric"]:nth-child(4)::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    [data-testid="stMetric"]:nth-child(5)::before { background: linear-gradient(90deg, #EC4899, #F472B6); }
+    [data-testid="stMetric"]:nth-child(1) { animation-delay: .04s; }
+    [data-testid="stMetric"]:nth-child(2) { animation-delay: .10s; }
+    [data-testid="stMetric"]:nth-child(3) { animation-delay: .16s; }
+    [data-testid="stMetric"]:nth-child(4) { animation-delay: .22s; }
+    [data-testid="stMetric"]:nth-child(5) { animation-delay: .28s; }
     [data-testid="stMetric"]:hover {
-        transform: translateY(-4px); box-shadow: 0 12px 28px rgba(79, 70, 229, .1);
+        transform: translateY(-6px) scale(1.012);
+        border-color: #C7D2FE;
+        box-shadow: 0 18px 38px rgba(79, 70, 229, .14);
     }
-    [data-testid="stMetricLabel"] { color: #718096; font-weight: 600; }
-    [data-testid="stMetricValue"] { color: #172033; font-weight: 800; }
+    [data-testid="stMetric"]:nth-child(2):hover { border-color: #DDD6FE; box-shadow: 0 18px 38px rgba(139, 92, 246, .14); }
+    [data-testid="stMetric"]:nth-child(3):hover { border-color: #99F6E4; box-shadow: 0 18px 38px rgba(20, 184, 166, .14); }
+    [data-testid="stMetric"]:nth-child(4):hover { border-color: #FDE68A; box-shadow: 0 18px 38px rgba(245, 158, 11, .14); }
+    [data-testid="stMetric"]:nth-child(5):hover { border-color: #FBCFE8; box-shadow: 0 18px 38px rgba(236, 72, 153, .14); }
+    [data-testid="stMetric"]::after {
+        content: ""; position: absolute; right: -26px; bottom: -40px;
+        width: 96px; height: 96px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(99,102,241,.11), rgba(139,92,246,.01));
+        pointer-events: none;
+        transition: transform .3s ease;
+    }
+    [data-testid="stMetric"]:hover::after { transform: scale(1.18); }
+    [data-testid="stMetricLabel"] { color: #64748B; font-weight: 600; }
+    [data-testid="stMetricValue"] { color: #172033; font-weight: 800; letter-spacing: -0.02em; }
     [data-testid="stDataFrame"], [data-testid="stPlotlyChart"] {
-        background: #FFF; border: 1px solid #E8ECF3; border-radius: 15px;
-        box-shadow: 0 5px 20px rgba(25, 45, 80, .03);
+        backdrop-filter: blur(10px);
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        border-radius: 18px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 28px rgba(25, 45, 80, .045);
+        transition: box-shadow .26s ease, transform .26s ease, border-color .26s ease;
     }
-    [data-testid="stPlotlyChart"] { padding: 8px; animation: fadeIn .7s ease-in-out; }
+    [data-testid="stPlotlyChart"] {
+        padding: 10px;
+        animation: chartReveal .72s cubic-bezier(.22,1,.36,1);
+    }
+    [data-testid="stPlotlyChart"]:hover, [data-testid="stDataFrame"]:hover {
+        transform: translateY(-3px);
+        border-color: #D2D9F8;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px rgba(79, 70, 229, .10);
+    }
     .insight-card {
-        background: #FFF; border-left: 4px solid #6366F1; border-radius: 10px;
+        display: flex; align-items: center; gap: 14px;
+        background: linear-gradient(95deg, rgba(255,255,255,.96) 0%, rgba(245,247,255,.95) 100%);
+        border: 1px solid #E6EBFC; border-left: 4px solid #6366F1; border-radius: 14px;
         padding: 14px 18px; margin-bottom: 12px;
-        box-shadow: 0 4px 15px rgba(25, 45, 80, .035);
+        box-shadow: 0 6px 18px rgba(25, 45, 80, .04);
+        transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        animation: cardReveal .52s cubic-bezier(.22,1,.36,1) both;
     }
+    .insight-card:nth-of-type(2) { animation-delay: .06s; border-left-color: #14B8A6; }
+    .insight-card:nth-of-type(3) { animation-delay: .12s; border-left-color: #8B5CF6; }
+    .insight-card:nth-of-type(4) { animation-delay: .18s; border-left-color: #F59E0B; }
+    .insight-card:nth-of-type(5) { animation-delay: .24s; border-left-color: #EC4899; }
+    .insight-card:hover {
+        transform: translateX(6px);
+        border-color: #C7D2FE;
+        box-shadow: 0 12px 26px rgba(99, 102, 241, .12);
+    }
+    .insight-icon {
+        flex-shrink: 0;
+        width: 34px; height: 34px; border-radius: 10px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #EEF2FF, #E0F2FE);
+        font-size: 16px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 8px rgba(99,102,241,.10);
+    }
+    .insight-text { color: #1E293B; font-size: 14px; line-height: 1.45; }
+    .insight-text strong { color: #312E81; }
     .stButton > button, [data-testid="stDownloadButton"] > button {
-        border-radius: 10px; font-weight: 600;
+        position: relative; overflow: hidden;
+        border-radius: 12px; font-weight: 700;
+        border: 1px solid #D8DFF3;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FF 100%);
+        transition: all .22s cubic-bezier(.22,1,.36,1);
+        box-shadow: 0 5px 14px rgba(44, 55, 90, .05);
     }
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
+    .stButton > button:hover, [data-testid="stDownloadButton"] > button:hover {
+        border-color: #818CF8; color: #4338CA;
+        background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(99, 102, 241, .16);
+    }
+    .stButton > button:active, [data-testid="stDownloadButton"] > button:active {
+        transform: translateY(0) scale(.985);
+    }
+    .stSlider [data-baseweb="slider"] { padding-top: 4px; }
+    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within,
+    [data-testid="stMultiSelect"] [data-baseweb="select"]:focus-within,
+    [data-testid="stDateInput"] input:focus,
+    [data-testid="stNumberInput"] input:focus {
+        border-color: #818CF8 !important;
+        box-shadow: 0 0 0 3px rgba(99,102,241,.16) !important;
+    }
+    .footer-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 18px; border-radius: 999px;
+        background: rgba(255, 255, 255, .78);
+        border: 1px solid #E2E8F0;
+        color: #64748B; font-size: 12.5px; font-weight: 500;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 14px rgba(25, 45, 80, .03);
+    }
+    @keyframes auroraShift { 0% { background-position: 0% 0%, 100% 40%, 50% 100%, 0 0, 0 0; } 100% { background-position: 18% 12%, 82% 28%, 35% 85%, 0 0, 0 0; } }
+    @keyframes heroReveal { from { opacity: 0; transform: translateY(-12px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes cardReveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes chartReveal { from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
+    @keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    @keyframes heroShimmer { 0%, 60% { left: -45%; opacity: 0; } 68% { opacity: .85; } 82%, 100% { left: 115%; opacity: 0; } }
+    @keyframes orbFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.04); } }
+    @media (max-width: 700px) {
+        .hero { padding: 22px 20px; }
+        .hero h1 { font-size: 24px; }
+        .hero-row { align-items: flex-start; flex-direction: column; gap: 14px; }
+        .live-badge { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
     }
     footer, #MainMenu { visibility: hidden; }
     </style>
@@ -240,26 +505,140 @@ def number(value):
     return f"{value:,.0f}"
 
 
-def style_chart(fig, height=370):
+def style_chart(fig, height=370, hovermode="closest", spikes=True):
     fig.update_layout(
         template="plotly_white",
         height=height,
-        margin=dict(l=15, r=15, t=45, b=15),
-        font=dict(family="Inter", color="#475569"),
+        hovermode=hovermode,
+        margin=dict(l=15, r=18, t=48, b=16),
+        font=dict(family="Inter", color="#475569", size=12),
+        colorway=["#6366F1", "#14B8A6", "#F59E0B", "#EC4899", "#8B5CF6", "#0EA5E9"],
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        transition_duration=500,
-        hoverlabel=dict(bgcolor="white", font_size=13, font_family="Inter"),
+        plot_bgcolor="rgba(248,250,255,0.68)",
+        transition=dict(duration=550, easing="cubic-in-out"),
+        title_font=dict(size=17, color="#172033", family="Inter"),
+        title_x=0.02,
+        legend=dict(
+            bgcolor="rgba(255,255,255,.88)",
+            bordercolor="#E2E8F0",
+            borderwidth=1,
+            font=dict(size=12),
+        ),
+        hoverlabel=dict(
+            bgcolor="rgba(255,255,255,0.96)",
+            font_size=13,
+            font_family="Inter",
+            font_color="#172033",
+            bordercolor="#C7D2FE",
+        ),
+    )
+    spike_cfg = (
+        dict(
+            showspikes=True,
+            spikemode="across",
+            spikesnap="cursor",
+            spikethickness=1,
+            spikedash="dot",
+            spikecolor="#A5B4FC",
+        )
+        if spikes
+        else dict(showspikes=False)
+    )
+    fig.update_xaxes(
+        showgrid=False,
+        zeroline=False,
+        gridcolor="#EDF1F7",
+        ticks="outside",
+        tickcolor="#D9E0EC",
+        **spike_cfg,
+    )
+    fig.update_yaxes(
+        showgrid=True,
+        zeroline=False,
+        gridcolor="#EDF1F7",
+        ticks="outside",
+        tickcolor="#D9E0EC",
+        **spike_cfg,
     )
     return fig
 
 
-def show_chart(fig, alt, height=370):
+def polish_bars(fig, orientation="v", show_values=True, hide_scale=True):
+    """Apply rounded corners, crisp spacing, and optional value callouts to bar charts."""
+    trace_kwargs = dict(marker_cornerradius=8, marker_line_width=0)
+    if show_values:
+        trace_kwargs.update(
+            texttemplate="%{x:,.2s}" if orientation == "h" else "%{y:,.2s}",
+            textposition="outside",
+            textfont=dict(size=11, color="#475569"),
+            cliponaxis=False,
+        )
+    fig.update_traces(**trace_kwargs)
+    if hide_scale:
+        fig.update_coloraxes(showscale=False)
+    return fig
+
+
+def show_chart(fig, alt, height=370, hovermode="closest", spikes=True):
     st.plotly_chart(
-        style_chart(fig, height),
+        style_chart(fig, height, hovermode=hovermode, spikes=spikes),
         width="stretch",
         alt=alt,
+        config={"displaylogo": False, "displayModeBar": "hover", "responsive": True},
     )
+
+
+def compute_monthly_kpis(data):
+    """Aggregate monthly KPI series for sparkline trends and month-over-month deltas."""
+    monthly = (
+        data.groupby("Month_Label")
+        .agg(
+            Revenue=("Revenue", "sum"),
+            Orders=("InvoiceNo", "nunique"),
+            Customers=("CustomerID", "nunique"),
+            Units=("Quantity", "sum"),
+        )
+        .sort_index()
+    )
+    monthly["AOV"] = np.where(monthly["Orders"] > 0, monthly["Revenue"] / monthly["Orders"], 0.0)
+    return monthly
+
+
+def metric_delta(series):
+    """Compute a month-over-month percentage delta string or neutral 0 when flat."""
+    prev = float(series.iloc[-2])
+    curr = float(series.iloc[-1])
+    if prev <= 0:
+        return 0
+    pct = (curr - prev) / prev * 100
+    if abs(pct) < 0.05:
+        return 0
+    return f"{pct:+.1f}%"
+
+
+def render_insight_cards(insights):
+    """Render automated insights as styled cards with themed icons."""
+    icon_map = {
+        "Best-selling product": "🏆",
+        "Leading market": "🌍",
+        "Peak shopping hour": "⏰",
+        "Busiest shopping day": "📅",
+        "Average order value": "🧾",
+    }
+    for insight in insights:
+        label, sep, detail = insight.partition(":")
+        icon = icon_map.get(label, "💡")
+        if sep:
+            body = f"<strong>{html.escape(label)}:</strong> {html.escape(detail.strip())}"
+        else:
+            body = html.escape(insight)
+        st.markdown(
+            f'<div class="insight-card">'
+            f'<span class="insight-icon">{icon}</span>'
+            f'<span class="insight-text">{body}</span>'
+            f"</div>",
+            unsafe_allow_html=True,
+        )
 
 
 def product_catalog(data):
@@ -705,11 +1084,26 @@ else:
 if selected_products:
     filtered = filtered.loc[filtered["StockCode"].isin(selected_products)]
 
+currency_badge = (
+    f"1 GBP = {inr_per_unit:g} INR" if source_currency == "GBP" else "Currency: INR"
+)
 st.markdown(
-    """
+    f"""
     <div class="hero">
-        <h1>🛍️ Online Shopping Analytics</h1>
-        <p>Explore sales performance, product demand, customer patterns and future revenue.</p>
+        <span class="hero-orb"></span>
+        <div class="hero-row">
+            <div>
+                <h1>🛍️ Online Shopping Analytics</h1>
+                <p>Explore sales performance, product demand, customer patterns and future revenue.</p>
+            </div>
+            <span class="live-badge">Live filtered view</span>
+        </div>
+        <div class="hero-pills">
+            <span class="hero-pill">📅 {start_date:%d %b %Y} – {end_date:%d %b %Y}</span>
+            <span class="hero-pill">🌍 {len(selected_countries):,} countries</span>
+            <span class="hero-pill">🧾 {len(filtered):,} sales lines</span>
+            <span class="hero-pill">💱 {html.escape(currency_badge)}</span>
+        </div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -735,21 +1129,34 @@ total_units = float(filtered["Quantity"].sum())
 average_order = (
     filtered.groupby("InvoiceNo")["Revenue"].sum().mean() if total_orders else 0
 )
+monthly_kpis = compute_monthly_kpis(filtered)
+has_kpi_trend = len(monthly_kpis) >= 2
 
-st.caption(
-    f"{start_date:%d %b %Y} to {end_date:%d %b %Y} · "
-    f"{len(selected_countries):,} countries selected · "
-    f"{len(filtered):,} sales lines"
-)
 st.caption(currency_note)
 st.subheader("Business Overview")
 with st.container(horizontal=True):
-    st.metric("Total Revenue", money(total_revenue))
-    st.metric("Total Orders", number(total_orders))
-    st.metric("Customers", number(total_customers))
-    st.metric("Units Sold", number(total_units))
-    st.metric("Average Order", money(average_order))
-
+    kpi_specs = [
+        ("Total Revenue", money(total_revenue), ":material/payments:", "Revenue"),
+        ("Total Orders", number(total_orders), ":material/shopping_bag:", "Orders"),
+        ("Customers", number(total_customers), ":material/group:", "Customers"),
+        ("Units Sold", number(total_units), ":material/inventory_2:", "Units"),
+        ("Average Order", money(average_order), ":material/receipt_long:", "AOV"),
+    ]
+    for label, value, icon, column in kpi_specs:
+        if has_kpi_trend:
+            series = monthly_kpis[column]
+            st.metric(
+                label,
+                value,
+                delta=metric_delta(series),
+                delta_description="last month",
+                icon=icon,
+                border=True,
+                chart_data=series.tolist(),
+                chart_type="area",
+            )
+        else:
+            st.metric(label, value, icon=icon, border=True)
 
 
 if active_section == "📊 Overview":
@@ -768,11 +1175,18 @@ if active_section == "📊 Overview":
         labels={"Month_Label": "Month", "Revenue": "Revenue (₹)"},
     )
     fig.update_traces(
-        line=dict(color="#6366F1", width=3),
-        fillcolor="rgba(99,102,241,0.15)",
-        marker=dict(size=7),
+        line=dict(color="#6366F1", width=3.5, shape="spline", smoothing=0.65),
+        fillgradient=dict(
+            type="vertical",
+            colorscale=[
+                (0.0, "rgba(99,102,241,0.02)"),
+                (0.55, "rgba(99,102,241,0.16)"),
+                (1.0, "rgba(99,102,241,0.34)"),
+            ],
+        ),
+        marker=dict(size=8, color="#6366F1", line=dict(width=2, color="white")),
     )
-    show_chart(fig, "Revenue by month over the selected period", 400)
+    show_chart(fig, "Revenue by month over the selected period", 400, hovermode="x unified")
 
     left, right = st.columns(2)
     with left:
@@ -792,6 +1206,7 @@ if active_section == "📊 Overview":
             color_continuous_scale="Purples",
         )
         fig.update_layout(yaxis={"categoryorder": "total ascending"})
+        polish_bars(fig, orientation="h")
         show_chart(fig, "Top countries ranked by selected revenue")
     with right:
         day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -811,11 +1226,11 @@ if active_section == "📊 Overview":
             color="Revenue",
             color_continuous_scale="Teal",
         )
+        polish_bars(fig, orientation="v")
         show_chart(fig, "Revenue for each day of the week")
 
     st.subheader("Automated Business Insights")
-    for insight in generate_insights(filtered, catalog):
-        st.markdown(f'<div class="insight-card">💡 {html.escape(insight)}</div>', unsafe_allow_html=True)
+    render_insight_cards(generate_insights(filtered, catalog))
 
 elif active_section == "💰 Sales Analytics":
     st.subheader("Sales Analytics")
@@ -833,19 +1248,33 @@ elif active_section == "💰 Sales Analytics":
             y="Revenue",
             markers=True,
             title="Monthly Revenue",
-            labels={"Revenue": "Revenue (₹)"},
+            labels={"Revenue": "Revenue (₹)", "Month_Label": "Month"},
             color_discrete_sequence=["#6366F1"],
         )
-        show_chart(fig, "Monthly revenue trend")
+        fig.update_traces(
+            line=dict(color="#6366F1", width=3.5, shape="spline", smoothing=0.65),
+            fill="tozeroy",
+            fillgradient=dict(
+                type="vertical",
+                colorscale=[
+                    (0.0, "rgba(99,102,241,0.01)"),
+                    (1.0, "rgba(99,102,241,0.20)"),
+                ],
+            ),
+            marker=dict(size=8, color="#6366F1", line=dict(width=2, color="white")),
+        )
+        show_chart(fig, "Monthly revenue trend", hovermode="x unified")
     with right:
         fig = px.bar(
             monthly_sales,
             x="Month_Label",
             y="Orders",
             title="Monthly Orders",
+            labels={"Month_Label": "Month"},
             color="Orders",
             color_continuous_scale="Blues",
         )
+        polish_bars(fig, orientation="v")
         show_chart(fig, "Number of orders by month")
 
     st.subheader("Animated Cumulative Revenue")
@@ -853,21 +1282,24 @@ elif active_section == "💰 Sales Analytics":
         animation = monthly_sales.copy()
         animation["Progress"] = np.arange(1, len(animation) + 1)
         animation["Cumulative_Revenue"] = animation["Revenue"].cumsum()
+        max_cum = max(1.0, float(animation["Cumulative_Revenue"].max()))
         fig = px.bar(
             animation,
             x="Month_Label",
             y="Cumulative_Revenue",
+            color="Cumulative_Revenue",
+            color_continuous_scale="Purp",
+            range_color=[0, max_cum],
             animation_frame="Progress",
-            range_y=[0, max(1, animation["Cumulative_Revenue"].max() * 1.15)],
+            range_y=[0, max_cum * 1.15],
             title="Cumulative Revenue Progression",
             labels={
                 "Month_Label": "Month",
                 "Cumulative_Revenue": "Cumulative Revenue (₹)",
                 "Progress": "Progress",
             },
-            color_discrete_sequence=["#8B5CF6"],
         )
-        fig.update_layout(transition_duration=500)
+        polish_bars(fig, orientation="v", show_values=False)
         show_chart(fig, "Cumulative revenue progression by month", 430)
     else:
         st.info("Select a wider date range to animate multiple months.")
@@ -879,9 +1311,21 @@ elif active_section == "💰 Sales Analytics":
         .reset_index()
     )
     st.subheader("Revenue by Country")
+    max_country_rev = max(1.0, float(country_table["Revenue"].max())) if not country_table.empty else 1.0
     st.dataframe(
         country_table.rename(columns={"Revenue": "Revenue (INR)"}),
         hide_index=True,
+        column_config={
+            "Revenue (INR)": st.column_config.ProgressColumn(
+                "Revenue (INR)",
+                format="₹%,.0f",
+                min_value=0,
+                max_value=max_country_rev,
+                color="#6366F1",
+            ),
+            "Orders": st.column_config.NumberColumn("Orders", format="%,d"),
+            "Units": st.column_config.NumberColumn("Units", format="%,d"),
+        },
         alt="Revenue, order count, and units sold by country",
     )
 
@@ -899,10 +1343,12 @@ elif active_section == "📦 Product Analysis":
             y="Product",
             orientation="h",
             title="Top Products by Units Sold",
+            labels={"Units_Sold": "Units Sold"},
             color="Units_Sold",
             color_continuous_scale="Purples",
         )
         fig.update_layout(yaxis={"categoryorder": "total ascending"})
+        polish_bars(fig, orientation="h")
         show_chart(fig, "Top products ranked by units sold", 430)
     with right:
         fig = px.bar(
@@ -916,12 +1362,25 @@ elif active_section == "📦 Product Analysis":
             color_continuous_scale="Teal",
         )
         fig.update_layout(yaxis={"categoryorder": "total ascending"})
+        polish_bars(fig, orientation="h")
         show_chart(fig, "Top products ranked by revenue", 430)
 
     st.subheader("Product Details")
+    max_prod_rev = max(1.0, float(product_details["Revenue"].max())) if not product_details.empty else 1.0
     st.dataframe(
         product_details.rename(columns={"Revenue": "Revenue (INR)"}),
         hide_index=True,
+        column_config={
+            "Units_Sold": st.column_config.NumberColumn("Units Sold", format="%,d"),
+            "Revenue (INR)": st.column_config.ProgressColumn(
+                "Revenue (INR)",
+                format="₹%,.0f",
+                min_value=0,
+                max_value=max_prod_rev,
+                color="#14B8A6",
+            ),
+            "Orders": st.column_config.NumberColumn("Orders", format="%,d"),
+        },
         alt="Product units sold, revenue, and order count",
     )
 
@@ -933,9 +1392,16 @@ elif active_section == "👥 Customer Insights":
         st.warning("At least three customers with valid IDs are needed for segmentation.")
     else:
         c1, c2, c3 = st.columns(3)
-        c1.metric("Customers Analysed", number(len(rfm)))
-        c2.metric("Customer Segments", number(rfm["Segment"].nunique()))
-        c3.metric("Average Spend", money(rfm["Monetary"].mean()))
+        c1.metric("Customers Analysed", number(len(rfm)), icon=":material/person_search:", border=True)
+        c2.metric("Customer Segments", number(rfm["Segment"].nunique()), icon=":material/workspaces:", border=True)
+        c3.metric("Average Spend", money(rfm["Monetary"].mean()), icon=":material/account_balance_wallet:", border=True)
+
+        segment_palette = {
+            "Champions": "#6366F1",
+            "Loyal Customers": "#14B8A6",
+            "Potential Customers": "#F59E0B",
+            "At Risk": "#EC4899",
+        }
         segment_counts = rfm["Segment"].value_counts().rename_axis("Segment").reset_index(name="Customers")
         left, right = st.columns(2)
         with left:
@@ -943,11 +1409,25 @@ elif active_section == "👥 Customer Insights":
                 segment_counts,
                 names="Segment",
                 values="Customers",
-                hole=0.55,
+                hole=0.58,
                 title="Customer Segment Distribution",
-                color_discrete_sequence=px.colors.qualitative.Pastel,
+                color="Segment",
+                color_discrete_map=segment_palette,
             )
-            show_chart(fig, "Customer counts by RFM segment")
+            fig.update_traces(
+                marker=dict(line=dict(color="white", width=3)),
+                pull=[0.04 if idx == 0 else 0 for idx in range(len(segment_counts))],
+                textinfo="percent",
+                textfont=dict(size=12, color="white", family="Inter"),
+            )
+            fig.add_annotation(
+                text=f"<b>{number(len(rfm))}</b><br><span style='font-size:11px;color:#64748B'>Customers</span>",
+                x=0.5,
+                y=0.5,
+                showarrow=False,
+                font=dict(size=20, color="#172033", family="Inter"),
+            )
+            show_chart(fig, "Customer counts by RFM segment", spikes=False)
         with right:
             fig = px.scatter(
                 rfm,
@@ -958,7 +1438,11 @@ elif active_section == "👥 Customer Insights":
                 hover_data=["CustomerID", "Recency"],
                 title="Customer Frequency vs Spending",
                 labels={"Monetary": "Spend (₹)"},
-                color_discrete_sequence=px.colors.qualitative.Set2,
+                color_discrete_map=segment_palette,
+            )
+            fig.update_traces(
+                opacity=0.82,
+                marker=dict(line=dict(width=1.4, color="white")),
             )
             show_chart(fig, "Customer purchase frequency versus monetary value")
         segment_summary = (
@@ -973,15 +1457,40 @@ elif active_section == "👥 Customer Insights":
             .reset_index()
         )
         st.subheader("Segment Summary")
+        max_seg_spend = max(1.0, float(segment_summary["Average_Monetary"].max()))
         st.dataframe(
             segment_summary.rename(columns={"Average_Monetary": "Average Spend (INR)"}),
             hide_index=True,
+            column_config={
+                "Customers": st.column_config.NumberColumn("Customers", format="%,d"),
+                "Average_Recency": st.column_config.NumberColumn("Avg Recency (days)", format="%.1f"),
+                "Average_Frequency": st.column_config.NumberColumn("Avg Orders", format="%.1f"),
+                "Average Spend (INR)": st.column_config.ProgressColumn(
+                    "Average Spend (INR)",
+                    format="₹%,.0f",
+                    min_value=0,
+                    max_value=max_seg_spend,
+                    color="#8B5CF6",
+                ),
+            },
             alt="Average RFM measures and customer counts by segment",
         )
         st.subheader("Customer-Level RFM Data")
+        max_rfm_spend = max(1.0, float(rfm["Monetary"].max()))
         st.dataframe(
             rfm.sort_values("Monetary", ascending=False).rename(columns={"Monetary": "Spend (INR)"}),
             hide_index=True,
+            column_config={
+                "Recency": st.column_config.NumberColumn("Recency (days)", format="%,d"),
+                "Frequency": st.column_config.NumberColumn("Orders", format="%,d"),
+                "Spend (INR)": st.column_config.ProgressColumn(
+                    "Spend (INR)",
+                    format="₹%,.0f",
+                    min_value=0,
+                    max_value=max_rfm_spend,
+                    color="#6366F1",
+                ),
+            },
             alt="Customer recency, frequency, monetary value, and segment",
         )
         st.download_button(
@@ -1009,6 +1518,7 @@ elif active_section == "⏰ Shopping Time":
         color="Orders",
         color_continuous_scale="Purples",
     )
+    polish_bars(fig, orientation="v")
     show_chart(fig, "Order counts by hour of day")
 
     day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -1029,7 +1539,8 @@ elif active_section == "⏰ Shopping Time":
         title="Shopping Activity: Day vs Hour",
         labels={"x": "Hour of Day", "y": "Day of Week", "color": "Orders"},
     )
-    show_chart(fig, "Order activity by weekday and hour", 430)
+    fig.update_traces(xgap=3, ygap=3)
+    show_chart(fig, "Order activity by weekday and hour", 430, spikes=False)
 
     day_summary = (
         filtered.groupby("Day")
@@ -1038,9 +1549,21 @@ elif active_section == "⏰ Shopping Time":
         .reset_index()
     )
     st.subheader("Shopping Activity by Day")
+    max_day_rev = max(1.0, float(day_summary["Revenue"].fillna(0).max()))
     st.dataframe(
         day_summary.rename(columns={"Revenue": "Revenue (INR)"}),
         hide_index=True,
+        column_config={
+            "Orders": st.column_config.NumberColumn("Orders", format="%,d"),
+            "Revenue (INR)": st.column_config.ProgressColumn(
+                "Revenue (INR)",
+                format="₹%,.0f",
+                min_value=0,
+                max_value=max_day_rev,
+                color="#14B8A6",
+            ),
+            "Units": st.column_config.NumberColumn("Units", format="%,d"),
+        },
         alt="Order counts, revenue, and units sold by weekday",
     )
 
@@ -1063,7 +1586,16 @@ elif active_section == "🔮 Forecasting":
                 y=monthly_history.values,
                 name="Historical Revenue",
                 mode="lines+markers",
-                line=dict(color="#6366F1", width=3),
+                line=dict(color="#6366F1", width=3.5, shape="spline", smoothing=0.6),
+                fill="tozeroy",
+                fillgradient=dict(
+                    type="vertical",
+                    colorscale=[
+                        (0.0, "rgba(99,102,241,0.01)"),
+                        (1.0, "rgba(99,102,241,0.18)"),
+                    ],
+                ),
+                marker=dict(size=8, color="#6366F1", line=dict(width=2, color="white")),
             )
         )
         fig.add_trace(
@@ -1072,7 +1604,8 @@ elif active_section == "🔮 Forecasting":
                 y=forecast["Forecast"],
                 name="Forecast Revenue",
                 mode="lines+markers",
-                line=dict(color="#0D9488", width=3, dash="dash"),
+                line=dict(color="#0D9488", width=3.5, dash="dash", shape="spline", smoothing=0.6),
+                marker=dict(size=9, color="#0D9488", symbol="diamond", line=dict(width=2, color="white")),
             )
         )
         fig.add_trace(
@@ -1080,14 +1613,25 @@ elif active_section == "🔮 Forecasting":
                 x=list(forecast["Date"]) + list(forecast["Date"][::-1]),
                 y=list(forecast["Upper"]) + list(forecast["Lower"][::-1]),
                 fill="toself",
-                fillcolor="rgba(13,148,136,0.13)",
+                fillcolor="rgba(13,148,136,0.16)",
                 line=dict(color="rgba(255,255,255,0)"),
                 hoverinfo="skip",
                 name="Approx. 95% interval",
             )
         )
+        forecast_start = forecast["Date"].iloc[0]
+        fig.add_vline(x=forecast_start, line_dash="dot", line_color="#0D9488", line_width=1.5)
+        fig.add_annotation(
+            x=forecast_start,
+            y=1.04,
+            yref="paper",
+            text="Forecast horizon →",
+            showarrow=False,
+            xanchor="left",
+            font=dict(size=11, color="#0D9488", family="Inter"),
+        )
         fig.update_layout(title="Historical and Forecast Monthly Revenue", xaxis_title="Month", yaxis_title="Revenue (₹)")
-        show_chart(fig, "Monthly historical revenue with forecast and approximate interval", 430)
+        show_chart(fig, "Monthly historical revenue with forecast and approximate interval", 430, hovermode="x unified")
         display_forecast = forecast.copy()
         display_forecast["Date"] = display_forecast["Date"].dt.strftime("%b %Y")
         for column in ("Forecast", "Lower", "Upper"):
@@ -1112,9 +1656,9 @@ elif active_section == "📄 Reports":
         st.caption("A forecast will not be included: " + report_forecast_error)
 
     preview = st.columns(3)
-    preview[0].metric("Revenue", money(total_revenue))
-    preview[1].metric("Orders", number(total_orders))
-    preview[2].metric("Customers", number(total_customers))
+    preview[0].metric("Revenue", money(total_revenue), icon=":material/payments:", border=True)
+    preview[1].metric("Orders", number(total_orders), icon=":material/shopping_bag:", border=True)
+    preview[2].metric("Customers", number(total_customers), icon=":material/group:", border=True)
     st.markdown("#### Included sections")
     st.markdown(
         "- KPI summary and monthly revenue chart\n"
@@ -1143,8 +1687,8 @@ elif active_section == "📄 Reports":
 
 st.divider()
 st.markdown(
-    '<div style="text-align:center;padding:12px;color:#94A3B8;">'
-    "Online Shopping Analytics · Python, Pandas, Plotly and Streamlit"
+    '<div style="text-align:center;padding:8px 0;">'
+    '<span class="footer-pill">🛍️ Online Shopping Analytics · Python, Pandas, Plotly &amp; Streamlit</span>'
     "</div>",
     unsafe_allow_html=True,
 )
